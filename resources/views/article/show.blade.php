@@ -1,0 +1,77 @@
+<x-layout>
+    <x-slot:title>Presto.it - {{ $article->title }}</x-slot:title>
+
+    <div class="container py-5">
+        {{-- percorso: da dove arrivo e come torno indietro --}}
+        <p class="mb-4">
+            <a href="{{ route('article.index') }}" class="text-yellow">Tutti gli annunci</a> /
+            <a href="{{ route('article.byCategory', $article->category) }}" class="text-yellow">{{ $article->category->name }}</a>
+        </p>
+
+        <div class="row g-5">
+            {{-- Carosello con foto segnaposto: con la User Story #5 diventeranno le foto vere --}}
+            <div class="col-12 col-lg-7">
+                <div id="articleCarousel" class="carousel slide carousel-article" data-bs-ride="carousel">
+                    <div class="carousel-indicators">
+                        @for ($i = 0; $i < 3; $i++)
+                            <button type="button" data-bs-target="#articleCarousel" data-bs-slide-to="{{ $i }}"
+                                @class(['active' => $i === 0]) aria-label="Foto {{ $i + 1 }}"></button>
+                        @endfor
+                    </div>
+                    <div class="carousel-inner">
+                        @for ($i = 0; $i < 3; $i++)
+                            <div @class(['carousel-item', 'active' => $i === 0])>
+                                <img src="https://picsum.photos/seed/presto-{{ $article->id }}{{ $i ? '-' . $i : '' }}/900/600"
+                                    class="d-block w-100" alt="Foto {{ $i + 1 }} di {{ $article->title }}">
+                            </div>
+                        @endfor
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#articleCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Precedente</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#articleCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Successiva</span>
+                    </button>
+                </div>
+            </div>
+
+            {{-- Informazioni dell'annuncio --}}
+            <div class="col-12 col-lg-5">
+                <a href="{{ route('article.byCategory', $article->category) }}" class="category-badge small">
+                    {{ $article->category->name }}
+                </a>
+                <h1 class="mt-3">{{ $article->title }}</h1>
+                <p class="price display-6 mb-3">€ {{ number_format($article->price, 2, ',', '.') }}</p>
+
+                <div class="form-box mb-3">
+                    <h5 class="text-yellow">Descrizione</h5>
+                    <p class="description text-white mb-0">{{ $article->description }}</p>
+                </div>
+
+                <ul class="list-unstyled small">
+                    <li class="mb-1"><i class="fa-solid fa-user-astronaut me-2"></i>Venduto da <strong>{{ $article->user->name }}</strong></li>
+                    <li><i class="fa-regular fa-clock me-2"></i>Pubblicato {{ $article->created_at->diffForHumans() }}
+                        ({{ $article->created_at->format('d/m/Y') }})</li>
+                </ul>
+
+                {{-- se l'annuncio è mio, posso gestirlo da "I miei annunci" --}}
+                @if (Auth::id() === $article->user_id)
+                    <div class="alert alert-yellow small mb-0">
+                        <i class="fa-solid fa-circle-info me-1"></i> Questo è un tuo annuncio:
+                        <a href="{{ route('article.mine') }}" class="text-yellow fw-bold">gestiscilo dai tuoi annunci</a>.
+                    </div>
+                @endif
+            </div>
+        </div>
+
+        {{-- Altri annunci della stessa categoria: per continuare a cercare un buon affare --}}
+        @if ($related->isNotEmpty())
+            <section class="mt-5">
+                <h2 class="mb-4">Altri annunci in {{ $article->category->name }}</h2>
+                <x-article-grid :articles="$related" />
+            </section>
+        @endif
+    </div>
+</x-layout>

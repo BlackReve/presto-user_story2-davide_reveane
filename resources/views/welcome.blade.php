@@ -43,14 +43,27 @@
         </div>
     </section>
 
-    {{-- Categorie disponibili (condivise da AppServiceProvider) --}}
+    {{-- Ultimi annunci: i 6 più recenti --}}
+    <section class="container my-5">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-4 gap-2">
+            <h2 class="mb-0">Ultimi annunci</h2>
+            <a href="{{ route('article.index') }}" class="btn btn-custom btn-sm">
+                Vedi tutti gli annunci <i class="fa-solid fa-arrow-right ms-1"></i>
+            </a>
+        </div>
+        <x-article-grid :articles="$articles" empty="Ancora nessun annuncio: pubblica il primo!" />
+    </section>
+
+    {{-- Categorie (condivise da AppServiceProvider): cliccando vedo gli annunci di quella categoria --}}
     <section class="container my-5">
         <div class="row">
             <div class="col-12 text-center">
-                <h2 class="mb-4">In quale categoria vendi?</h2>
+                <h2 class="mb-4">Cerca per categoria</h2>
                 <div class="d-flex flex-wrap justify-content-center gap-2">
                     @foreach ($categories as $category)
-                        <span class="category-badge">{{ $category->name }}</span>
+                        <a href="{{ route('article.byCategory', $category) }}" class="category-badge">
+                            {{ $category->name }} <span class="opacity-75">({{ $category->articles_count }})</span>
+                        </a>
                     @endforeach
                 </div>
             </div>

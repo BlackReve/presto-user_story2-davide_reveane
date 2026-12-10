@@ -192,3 +192,82 @@ footer a:hover {
 .my-article:last-child {
   border-bottom: none;
 }
+
+/* Le categorie sono link (homepage, card, dettaglio) */
+a.category-badge {
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+a.category-badge:hover {
+  background-color: var(--yellow);
+  color: var(--black);
+}
+
+/* Card annuncio */
+.card-article {
+  background-color: var(--black);
+  border: 1px solid #333;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.card-article:hover {
+  border-color: var(--yellow);
+  transform: translateY(-4px);
+  box-shadow: 0 0 18px rgba(255, 232, 31, 0.25);
+}
+
+.card-article .card-img-top {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+/* Prezzo in evidenza: è la prima cosa che guarda chi cerca un affare */
+.price {
+  color: var(--yellow);
+  font-family: "Orbitron", sans-serif;
+  font-size: 1.4rem;
+}
+
+/* Carosello del dettaglio */
+.carousel-article {
+  border: 2px solid var(--yellow);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.carousel-article img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+/* Descrizione: mantiene gli a capo scritti dall'utente */
+.description {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* Paginazione Bootstrap nei colori del sito */
+.pagination {
+  --bs-pagination-bg: var(--black);
+  --bs-pagination-color: var(--yellow);
+  --bs-pagination-border-color: #444;
+  --bs-pagination-hover-bg: var(--yellow);
+  --bs-pagination-hover-color: var(--black);
+  --bs-pagination-hover-border-color: var(--yellow);
+  --bs-pagination-focus-color: var(--black);
+  --bs-pagination-focus-bg: var(--yellow);
+  --bs-pagination-active-bg: var(--yellow);
+  --bs-pagination-active-color: var(--black);
+  --bs-pagination-active-border-color: var(--yellow);
+  --bs-pagination-disabled-bg: var(--black);
+  --bs-pagination-disabled-color: #666;
+  --bs-pagination-disabled-border-color: #444;
+}
+
+/* testo "Annunci da 1 a 6 di 18" accanto alla paginazione */
+nav .small.text-muted {
+  color: #aaa !important;
+}

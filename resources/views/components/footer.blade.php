@@ -9,6 +9,7 @@
                 <h5 class="text-yellow">Link utili</h5>
                 <ul class="list-unstyled small mb-0">
                     <li><a href="{{ route('homepage') }}">Home</a></li>
+                    <li><a href="{{ route('article.index') }}">Tutti gli annunci</a></li>
                     <li><a href="{{ route('article.create') }}">Inserisci annuncio</a></li>
                 </ul>
             </div>

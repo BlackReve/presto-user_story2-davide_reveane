@@ -10,7 +10,9 @@
         <div class="my-article py-3 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2"
             wire:key="article-{{ $article->id }}">
             <div>
-                <h5 class="mb-1 text-white">{{ $article->title }}</h5>
+                <h5 class="mb-1">
+                    <a href="{{ route('article.show', $article) }}" class="text-white">{{ $article->title }}</a>
+                </h5>
                 <span class="category-badge small me-2">{{ $article->category->name }}</span>
                 <span class="fw-bold">€ {{ number_format($article->price, 2, ',', '.') }}</span>
                 <p class="small text-secondary mb-0 mt-1">Pubblicato il {{ $article->created_at->format('d/m/Y') }}</p>

@@ -16,6 +16,27 @@
                     <a class="nav-link" href="{{ route('homepage') }}">Home</a>
                 </li>
                 <li class="nav-item">
+                    <a class="nav-link" href="{{ route('article.index') }}">Tutti gli annunci</a>
+                </li>
+                {{-- dropdown con tutte le categorie: porta agli annunci di quella categoria --}}
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">Categorie</a>
+                    <ul class="dropdown-menu">
+                        @foreach ($categories as $category)
+                            <li>
+                                <a class="dropdown-item" href="{{ route('article.byCategory', $category) }}">
+                                    {{ $category->name }}
+                                </a>
+                            </li>
+                            {{-- divisore tra una categoria e l'altra, tranne dopo l'ultima --}}
+                            @if (!$loop->last)
+                                <li><hr class="dropdown-divider border-secondary"></li>
+                            @endif
+                        @endforeach
+                    </ul>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link" href="{{ route('article.create') }}">Inserisci annuncio</a>
                 </li>
             </ul>

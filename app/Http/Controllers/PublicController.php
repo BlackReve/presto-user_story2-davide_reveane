@@ -2,13 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Article;
+
 class PublicController extends Controller
 {
     /**
-     * Homepage del sito.
+     * Homepage: gli ultimi 6 annunci, dal più recente.
      */
     public function homepage()
     {
-        return view('welcome');
+        $articles = Article::with('category')->latest()->take(6)->get();
+
+        return view('welcome', compact('articles'));
     }
 }
