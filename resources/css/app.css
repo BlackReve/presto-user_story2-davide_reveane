@@ -1,0 +1,9 @@
+/* Google Fonts (gli stessi del progetto Presto in HTML) */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Orbitron:wght@400..900&display=swap');
+
+/* Bootstrap e Font Awesome installati con npm */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+
+/* stile personalizzato */
+@import './style.css';
